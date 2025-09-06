@@ -6,13 +6,26 @@ import ProductPrice from "./product-price"
 import { Product } from "@/types"
 import { MapPin, User } from "lucide-react"
 
+// Helper function to fix image URLs
+function fixImageUrl(url: string | null | undefined): string {
+  if (!url) return '/images/sample-products/p1-1.jpg'; // fallback
+  
+  // If it's already a valid path or URL, return as is
+  if (url.startsWith('/') || url.startsWith('http')) {
+    return url;
+  }
+  
+  // For any other case, add /images/ prefix if it looks like a filename
+  return `/images/sample-products/${url}`;
+}
+
 const ProductCard = ({product}:{product:Product}) => {
   return (
     <Card className="w-full max-w-sm group hover:shadow-lg transition-shadow">
         <CardHeader className="p-0 items-center relative">
             <Link href={`/product/${product.slug}`}>
                 <Image
-                    src={product.images[0] || '/images/placeholder.jpg'}
+                    src={fixImageUrl(product.images?.[0])}
                     alt={product.name}
                     height={300}
                     width={300}
