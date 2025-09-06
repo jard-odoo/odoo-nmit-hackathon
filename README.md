@@ -1,4 +1,4 @@
-# 🛒 Next.js E-commerce Platform
+# 🛒 ECOFINDS
 
 A modern, full-stack e-commerce web application built with Next.js 15, providing a seamless shopping experience with secure authentication, real-time cart management, and integrated payment processing.
 
