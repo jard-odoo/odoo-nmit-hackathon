@@ -42,6 +42,10 @@ model User {
   role          String    @default("user")
   address       Json?     @db.Json
   paymentMethod String?
+  username      String?   @unique
+  bio           String?
+  location      String?
+  avatar        String?
   createdAt     DateTime  @default(now()) @db.Timestamp(6)
   updatedAt     DateTime  @updatedAt
   account       Account[]

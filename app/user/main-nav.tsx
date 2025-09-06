@@ -11,8 +11,12 @@ const links= [
         title:'Profile',
         href:'/user/profile'
     },
+    {
+        title:'My Listings',
+        href:'/user/my-listings'
+    },
       {
-        title:'Orders',
+        title:'Previous Purchase',
         href:'/user/orders'
     },
 

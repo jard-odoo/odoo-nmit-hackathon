@@ -14,10 +14,11 @@ export const metadata:Metadata={
 const SignInPage = async(props:{
     searchParams:Promise<{
         callbackUrl:string
+        message?:string
     }>
 }) => {
 
-    const {callbackUrl} =await props.searchParams;
+    const {callbackUrl, message} =await props.searchParams;
 
     const session=await auth()
 
@@ -42,6 +43,11 @@ const SignInPage = async(props:{
                     Sign In
                 </CardTitle>
                 <CardDescription className="text-center">Sign In to your account</CardDescription>
+                {message && (
+                    <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-md text-sm text-center">
+                        {message}
+                    </div>
+                )}
             </CardHeader>
             <CardContent className="space-y-4">
                 <CredentialsSigninForm/>

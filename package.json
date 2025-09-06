@@ -9,7 +9,10 @@
     "lint": "next lint",
     "postinstall": "prisma generate",
     "test": "jest",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "seed": "node seed-fixed.js",
+    "db:reset": "npx prisma migrate reset --force",
+    "db:push": "npx prisma db push"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.8.0",

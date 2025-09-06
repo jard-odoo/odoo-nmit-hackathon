@@ -9,7 +9,9 @@ const nextConfig: NextConfig = {
         hostname:'utfs.io',
         port:''
       }
-    ]
+    ],
+    unoptimized: false,
+    domains: ['localhost']
   }
 };
 

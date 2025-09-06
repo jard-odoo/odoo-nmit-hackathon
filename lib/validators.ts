@@ -22,7 +22,11 @@ export const insertProductSchema=z.object({
     images:z.array(z.string()).min(1,'Product mut have at least one image'),
     isFeatured: z.boolean(),
     banner:z.string().nullable(),
-    price:currency
+    price:currency,
+    sellerId:z.string().optional().nullable(),
+    condition:z.enum(['new', 'like-new', 'good', 'fair', 'poor']).default('good'),
+    location:z.string().optional().nullable(),
+    isActive:z.boolean().default(true)
 })
 
 export const updateProductSchema = insertProductSchema.extend({
@@ -127,4 +131,13 @@ export const updateProfileSchema=z.object({
 export const updateUserSchema=updateProfileSchema.extend({
   id:z.string().min(1,'ID is required'),
   role:z.string().min(1,'Role is required'),
+})
+
+// Enhanced user profile schema
+export const enhancedProfileSchema=z.object({
+  name:z.string().min(3,'Name must be at least 3 characters'),
+  username:z.string().min(3,'Username must be at least 3 characters').optional().nullable(),
+  bio:z.string().max(500,'Bio must be less than 500 characters').optional().nullable(),
+  location:z.string().optional().nullable(),
+  avatar:z.string().optional().nullable(),
 })

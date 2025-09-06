@@ -1,6 +1,6 @@
 'use server'
 
-import { shippingAddressSchema, signInFormSchema,signUpFormSchema, paymentMethodSchema, updateUserSchema} from "../validators"
+import { shippingAddressSchema, signInFormSchema,signUpFormSchema, paymentMethodSchema, updateUserSchema, enhancedProfileSchema} from "../validators"
 import { auth, signIn, signOut } from "@/auth"
 import { isRedirectError } from "next/dist/client/components/redirect-error"
 import { redirect } from "next/navigation"
@@ -74,14 +74,9 @@ export async function signUpUser(prevState:unknown,formData:FormData){
             },
            
         });
-        await signIn('credentials',{
-            email:user.email,
-            password:plainPassword,
-            redirect: false,
-            callbackUrl,
-        })
-
-        redirect(callbackUrl);
+        
+        // Redirect to sign-in page after successful registration
+        redirect('/sign-in?message=Registration successful. Please sign in.');
         return {success:true, message:'User registered successfully'}
 
     }catch(error){
@@ -157,34 +152,34 @@ export async function updateUserPaymentMethod(data:z.infer<typeof paymentMethodS
     }
 }
 
-export async function updateProfile(user:{name:string,email:string}){
-    try{
-
-        const session= await auth()
-        const currentUser=await prisma.user.findFirst({
-            where:{
-                id:session?.user?.id
+export async function updateProfile(user: z.infer<typeof enhancedProfileSchema>) {
+    try {
+        const session = await auth()
+        const currentUser = await prisma.user.findFirst({
+            where: {
+                id: session?.user?.id
             }
         })
-        if(!currentUser) throw new Error('user not found')
+        if (!currentUser) throw new Error('user not found')
 
         await prisma.user.update({
-            where:{
-                id:currentUser.id
+            where: {
+                id: currentUser.id
             },
-            data:{
-                name:user.name
+            data: {
+                name: user.name,
+                username: user.username,
+                bio: user.bio,
+                location: user.location
             }
         })
-        return{
-            success:true,
-            message:'User updated successfully'
+        return {
+            success: true,
+            message: 'User updated successfully'
         }
-
-    }catch(error){
-        return {success:false, message:formatError(error)}
+    } catch (error) {
+        return { success: false, message: formatError(error) }
     }
-
 }
 
 export async function getAllUsers({

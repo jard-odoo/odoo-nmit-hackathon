@@ -193,3 +193,120 @@ export async function getFeaturedProducts(){
     })
     return convertToPlainObject(data)
 }
+
+// Temporary: Get products by user ID (will implement after DB update)
+export async function getUserProducts(userId: string) {
+try {
+// For now, return empty array until database is updated
+return []
+} catch (error) {
+throw new Error('Failed to fetch user products')
+}
+}
+
+// Temporary: Create product by user (simplified version)
+export async function createUserProduct(data: any) {
+try {
+const product = await prisma.product.create({
+        data: {
+                name: data.name,
+                slug: data.slug,
+                category: data.category,
+                brand: data.brand,
+            description: data.description,
+        stock: data.stock,
+    images: data.images,
+price: data.price,
+isFeatured: data.isFeatured,
+banner: data.banner,
+rating: data.rating || 0,
+numReviews: data.numReviews || 0
+}
+})
+
+revalidatePath('/user/my-listings')
+revalidatePath('/')
+
+return {
+success: true,
+message: 'Product created successfully'
+}
+} catch (error) {
+return {
+    success: false,
+    message: formatError(error)
+}
+}
+}
+
+// Temporary: Update product by user (simplified version)
+export async function updateUserProduct(data: any) {
+try {
+    await prisma.product.update({
+    where: { id: data.id },
+data: {
+    name: data.name,
+        slug: data.slug,
+            category: data.category,
+                brand: data.brand,
+                description: data.description,
+                stock: data.stock,
+                images: data.images,
+            price: data.price,
+        isFeatured: data.isFeatured,
+    banner: data.banner
+}
+})
+
+revalidatePath('/user/my-listings')
+revalidatePath('/')
+
+return {
+success: true,
+message: 'Product updated successfully'
+}
+} catch (error) {
+return {
+success: false,
+message: formatError(error)
+}
+}
+}
+
+// Delete product by user
+export async function deleteUserProduct(productId: string) {
+try {
+await prisma.product.delete({
+    where: { id: productId }
+    })
+
+revalidatePath('/user/my-listings')
+revalidatePath('/')
+
+    return {
+            success: true,
+            message: 'Product deleted successfully'
+        }
+    } catch (error) {
+    return {
+    success: false,
+message: formatError(error)
+}
+}
+}
+
+// Temporary: Toggle product status (will implement after DB update)
+export async function toggleProductStatus(productId: string, isActive: boolean) {
+try {
+// For now, just return success until database is updated
+return {
+        success: true,
+    message: `Product ${isActive ? 'activated' : 'deactivated'} successfully`
+}
+} catch (error) {
+return {
+        success: false,
+            message: formatError(error)
+        }
+    }
+}
