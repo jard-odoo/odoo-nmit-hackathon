@@ -103,7 +103,3 @@ npm test
 npm run test:watch
 ```
 
-
-## 🌐 Live Demo
-
-**Live Application**: [https://next-js-eccomerce-woad.vercel.app/](https://next-js-eccomerce-woad.vercel.app/)
