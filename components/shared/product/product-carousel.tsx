@@ -6,6 +6,24 @@ import Autoplay from 'embla-carousel-autoplay'
 import Link from "next/link"
 import Image from "next/image"
 
+// Helper function to fix image URLs
+function fixImageUrl(url: string | null | undefined): string {
+  if (!url) return '/images/sample-products/p1-1.jpg'; // fallback
+  
+  // If it's already a valid path or URL, return as is
+  if (url.startsWith('/') || url.startsWith('http')) {
+    return url;
+  }
+  
+  // Fix relative paths
+  if (url.startsWith('banner-')) {
+    return `/images/${url}`;
+  }
+  
+  // For any other case, add /images/ prefix
+  return `/images/${url}`;
+}
+
 const ProductCarousel = ({data}:{
     data:Product[]
 }) => {
@@ -27,7 +45,7 @@ const ProductCarousel = ({data}:{
                 <Link href={`/product/${product.slug}`}>
                     <div className="relative mx-auto">
                         <Image
-                            src={product.banner || product.images[0] || '/images/placeholder.jpg'}
+                            src={fixImageUrl(product.banner) || fixImageUrl(product.images?.[0]) || '/images/sample-products/p1-1.jpg'}
                             alt={product.name}
                             height='0'
                             width='0'
